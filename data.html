@@ -1,0 +1,67 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stored Data</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+        }
+
+        table {
+            margin: 30px auto;
+            border-collapse: collapse;
+            width: 60%;
+            background: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid black;
+        }
+
+        th {
+            background: blue;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Stored Users</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody id="tableData"></tbody>
+</table>
+
+<script>
+function loadData() {
+    var users = JSON.parse(localStorage.getItem("users")) || [];
+    var table = document.getElementById("tableData");
+
+    for (var i = 0; i < users.length; i++) {
+        table.innerHTML += `
+            <tr>
+                <td>${users[i].name}</td>
+                <td>${users[i].email}</td>
+            </tr>
+        `;
+    }
+}
+
+loadData();
+</script>
+
+</body>
+</html>
